@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Почерк — анализ текста</title>
+    <link rel="icon" href="./mark.svg" />
+    <script type="module" crossorigin src="./assets/index-Bcu-z8hA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DdIjKpQY.css">
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <strong
+          ><img src="./mark.svg" width="35" height="35" alt="" />Почерк</strong
+        >
+        <button id="help">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5m0-9v.5" /></svg
+          >Как это работает
+        </button>
+      </div>
+    </header>
+    <form id="invite" hidden>
+      <h1>Вход по приглашению</h1>
+      <label for="code">Код приглашения</label>
+      <input
+        id="code"
+        type="password"
+        required
+        maxlength="128"
+        autocomplete="off"
+        spellcheck="false"
+        aria-describedby="error"
+      />
+      <label><input type="checkbox" checked /> Запомнить в этом браузере</label>
+      <button class="primary">Открыть Почерк</button>
+      <p role="status" id="error"></p>
+    </form>
+    <main class="wrap" hidden>
+      <div class="title">
+        <h1>Анализ текста</h1>
+        <nav aria-label="Режим">
+          <button aria-pressed="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="5" y="3" width="14" height="18" rx="2" />
+              <path d="M9 8h6m-6 4h6m-6 4h3" /></svg
+            >Один текст
+          </button>
+          <button aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="7" height="16" rx="1" />
+              <rect x="14" y="4" width="7" height="16" rx="1" /></svg
+            >Сравнение
+          </button>
+        </nav>
+      </div>
+      <div id="workspace"></div>
+      <footer>
+        <svg viewBox="0 0 24 24">
+          <rect x="5" y="10" width="14" height="11" rx="2" />
+          <path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2" /></svg
+        ><span>mDeBERTa · Проверка на этом компьютере</span>
+        <button id="exit" hidden>Выйти</button>
+      </footer>
+    </main>
+    <template>
+      <section>
+        <div class="editor">
+          <div class="tools">
+            <h2></h2>
+            <button class="example">Пример ИИ</button>
+            <button
+              class="clear"
+              title="Очистить текст"
+              aria-label="Очистить текст"
+            >
+              <svg viewBox="0 0 24 24">
+                <path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7" />
+              </svg>
+            </button>
+          </div>
+          <textarea
+            placeholder="Вставьте текст на русском или английском от 50 слов…"
+            spellcheck="false"
+            autocomplete="off"
+          ></textarea>
+          <div class="counter"></div>
+          <div class="chart" hidden>
+            <div>
+              <h3>Длина предложений</h3>
+              <span></span>
+            </div>
+            <div class="bars" role="img"></div>
+          </div>
+        </div>
+        <div class="results">
+          <h2>Сходство с ИИ-текстом</h2>
+          <div role="status" aria-atomic="true">
+            <div class="score"><b>—</b> / 100</div>
+            <div class="scale" hidden></div>
+            <p class="verdict"></p>
+            <p class="note"></p>
+          </div>
+          <button class="primary check" hidden>Проверить</button>
+          <div class="filters">
+            <label
+              >Язык<select class="language">
+                <option value="auto">Авто</option>
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+              </select></label
+            >
+          </div>
+          <p class="hint">
+            Если в тексте два языка, выберите основной. Балл не доказывает
+            авторство.
+          </p>
+        </div>
+      </section>
+    </template>
+    <dialog aria-labelledby="method">
+      <form method="dialog">
+        <button aria-label="Закрыть">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6" /></svg>
+        </button>
+      </form>
+      <h2 id="method">Как читать результат</h2>
+      <p>
+        Локальная модель mDeBERTa оценивает текст целиком. Чем выше балл, тем
+        больше текст похож на знакомые модели генерации. Балл 80 из 100 не
+        означает вероятность 80%.
+      </p>
+      <h3>Что означает отметка на шкале</h3>
+      <p>
+        Отметка показывает порог. Модель подбирает его автоматически с учётом
+        языка и особенностей текста. Если балл выше отметки, модель нашла
+        признаки генерации.
+      </p>
+      <h3>Когда модель ошибается</h3>
+      <p>
+        Модель может принять человеческий текст за сгенерированный и часто
+        пропускает ИИ, когда он имитирует живую речь. Низкий балл тоже не
+        устанавливает авторство.
+      </p>
+      <p>
+        Столбцы показывают число слов в предложениях. В сравнении у обеих
+        диаграмм общий масштаб.
+      </p>
+      <p>
+        Проверка выполняется на этом компьютере. Тексты не записываются в
+        журнал. Для оценки нужно от 50 слов. Лимит — 50 000 символов.
+      </p>
+    </dialog>
+  </body>
+</html>
